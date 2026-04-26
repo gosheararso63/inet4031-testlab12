@@ -18,29 +18,91 @@ The application code and scaffolding are provided. Your job is to complete the D
 
 # Project Overview
 
-<!-- Briefly describe what this application does in your own words.
-     What problem does it solve? What does a user interact with? -->
+In this project, I containerized a three-tier web application using Docker and Docker Compose. The application is made up of three main components: Apache, Flask, and MariaDB. Apache serves as the web server, Flask handles the application logic, and MariaDB stores the database data. Each component runs in its own container, and they communicate with each other to function as a complete system. The user interacts with the application through a web browser, while the backend services work together in the background to process requests and store data.
+
+---
 
 # Prerequisites
 
-<!-- List what needs to be installed or configured on the VM before this lab
-     will work. Include Docker, Docker Compose, and anything else required. -->
+Before running this lab, I needed to make sure the following were installed and configured on my VM:
+
+- Ubuntu Linux
+- Docker
+- Docker Compose
+- Git
+- Access to the project repository
+- A working internet connection
+
+I also needed to make sure Docker was running properly before starting the containers.
+
+---
 
 # Getting Started
 
-<!-- Explain how a new teammate would bring this stack up from a fresh clone.
-     Walk through every command they need to run, in order. -->
+To run this project from a fresh clone, I followed these steps:
+
+First, I cloned the repository and moved into the project directory:
+
+git clone https://github.com/gosheararso63/inet4031-testlab12.git
+
+cd inet4031-testlab12
+
+Next, I created the .env file to store the database configuration:
+
+nano .env
+
+Then I added the required variables:
+
+DB_ROOT_PASSWORD=RootPass123!
+DB_NAME=ticketdb
+DB_USER=ticketuser
+DB_PASSWORD=TicketPass123!
+
+After saving the file, I built and started the containers:
+
+docker compose up -d --build
+
+To confirm everything started correctly, I checked the running containers:
+
+docker compose ps
+
+If needed, I could stop the containers using:
+
+docker compose down
+
+---
 
 # Configuration
 
-<!-- Explain the .env file: what it is, what variables it contains,
-     and what a teammate needs to provide that is not in this repository. -->
+In this lab, I used a .env file to store environment variables that are required for the application to run. The .env file is used by Docker Compose to pass configuration values into the containers, especially for the database setup.
+
+The .env file contains the following variables:
+
+DB_ROOT_PASSWORD - the root password for the MariaDB database
+DB_NAME - the name of the database used by the application
+DB_USER - the database user for the application
+DB_PASSWORD - the password for that database user
+
+This file is not included in the repository, so a teammate who clones this project would need to create their own .env file and provide these values before running the containers.
+
+---
 
 # Verification
 
-<!-- Describe how to confirm the stack is running correctly.
-     Reference the check script and what a passing run looks like. -->
+To verify that the stack was running correctly, I first used the command:
 
-# Feedback (Optional)
+docker compose ps
 
-<!-- Do you have any feedback you would like to give us after completing this lab? What are some things you enjoyed? What about others that you felt was lackluster? Or maybe there was something that we missed that you'd love for us to touch on! This will help us improve the INET 4031 lab experience. We appreciate everything we can get!  -->
+This allowed me to confirm that all containers were running.
+
+I then ran the provided check script:
+
+./check.sh
+
+A successful run of the script confirmed that the containers were working properly and that the application was able to connect to the database.
+
+Finally, I verified the application by opening the VM’s IP address in a browser and confirming that the web page loaded successfully.
+
+=======
+# inet4031-testlab12
+INET 4031 Test Lab 12 - Linux lab work and Git version control.
