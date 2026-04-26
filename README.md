@@ -1,97 +1,112 @@
-# Docker Lab: Containerizing a Three-Tier Application
-**INET 4031 - Introductions to Systems**
+# INET 4031 Test Lab 12 — Docker Ticket Application
 
-This lab introduces Docker and Docker Compose by having you containerize a
-real, multi-service application. You will package three components: Apache,
-Flask, and MariaDB. These will be packaged into separate containers and wired together so they function as a complete application.
-
-The application code and scaffolding are provided. Your job is to complete the Dockerfiles, verify the stack runs correctly, and document your work below.
+**Author:** Ararso Goshe  
+**Last Updated:** 4/25/2026  
 
 ---
 
-# Project Overview
+## Overview
 
-In this project, I containerized a three-tier web application using Docker and Docker Compose. The application is made up of three main components: Apache, Flask, and MariaDB. Apache serves as the web server, Flask handles the application logic, and MariaDB stores the database data. Each component runs in its own container, and they communicate with each other to function as a complete system. The user interacts with the application through a web browser, while the backend services work together in the background to process requests and store data.
+This project demonstrates how to run a three-tier application using Docker Compose. The system is split into separate services so each part runs independently but still works together.
 
----
+The application includes:
 
-# Prerequisites
+- A Flask backend that handles requests  
+- A MariaDB database that stores ticket data  
+- An Apache server that provides the web interface  
 
-Before running this lab, I needed to make sure the following were installed and configured on my VM:
-
-- Ubuntu Linux
-- Docker
-- Docker Compose
-- Git
-- Access to the project repository
-- A working internet connection
-
-I also needed to make sure Docker was running properly before starting the containers.
+Users can create and view tickets through a browser, and the backend processes and stores that data.
 
 ---
 
-# Getting Started
+## Architecture
 
-To run this project from a fresh clone, I followed these steps:
+- **Database (MariaDB):** Stores ticket information using persistent storage  
+- **Backend (Flask):** Handles API requests and communicates with the database  
+- **Frontend (Apache):** Displays the interface and routes requests to the backend  
 
-First, I cloned the repository and moved into the project directory:
+---
 
-git clone https://github.com/gosheararso63/inet4031-testlab12.git
+## Starting the Application
 
-cd inet4031-testlab12
+Build and start all services:
 
-Next, I created the .env file to store the database configuration:
-
-nano .env
-
-Then I added the required variables:
-
-DB_ROOT_PASSWORD=RootPass123!
-DB_NAME=ticketdb
-DB_USER=ticketuser
-DB_PASSWORD=TicketPass123!
-
-After saving the file, I built and started the containers:
-
+```bash
+docker compose up --build
+```
+Run in the background:
+```bash
 docker compose up -d --build
+```
+## Checking the System
 
-To confirm everything started correctly, I checked the running containers:
-
+Verify that all containers are running:
+```bash
 docker compose ps
+```
+You should see all services running without errors.
 
-If needed, I could stop the containers using:
+## Testing the API
+Check system status
+```bash
+curl http://localhost/health
+```
+This should return a response showing the system and database are working.
 
-docker compose down
+## View tickets
+```bash
+curl http://localhost/api/tickets
+```
+This returns a list of tickets in JSON format.
 
----
+## Create a ticket
+```bash
+curl -X POST http://localhost/api/tickets \
+  -H "Content-Type: application/json" \
+  -d '{"title":"Test Ticket","description":"Created from API"}'
+```
+This should return a confirmation message that the ticket was created.
 
-# Configuration
+## Web Access
 
-In this lab, I used a .env file to store environment variables that are required for the application to run. The .env file is used by Docker Compose to pass configuration values into the containers, especially for the database setup.
+Open a browser and go to:
+```
+http://<your-vm-ip>
+```
+You should be able to:
 
-The .env file contains the following variables:
+View tickets
+Create new tickets
+See system status
 
-DB_ROOT_PASSWORD - the root password for the MariaDB database
-DB_NAME - the name of the database used by the application
-DB_USER - the database user for the application
-DB_PASSWORD - the password for that database user
+## Data Storage
 
-This file is not included in the repository, so a teammate who clones this project would need to create their own .env file and provide these values before running the containers.
+The database uses a Docker volume, so data remains even after restarting containers.
 
----
+Test persistence:
+```
+docker compose stop db
+docker compose start db
+```
+Then run:
+```
+curl http://localhost/api/tickets
+```
+Your data should still be there.
 
-# Verification
+Port Setup
 
-To verify that the stack was running correctly, I first used the command:
+The application uses port 80. Make sure it is not already in use.
 
-docker compose ps
+If needed, stop Apache:
+```
+sudo systemctl stop apache2
+```
+## Validation Script
 
-This allowed me to confirm that all containers were running.
-
-I then ran the provided check script:
-
-./check.sh
-
-A successful run of the script confirmed that the containers were working properly and that the application was able to connect to the database.
-
-Finally, I verified the application by opening the VM’s IP address in a browser and confirming that the web page loaded successfully.
+Run the verification script:
+```
+chmod +x check-lab.sh
+./check-lab.sh
+```
+A successful run means all services are working correctly.
