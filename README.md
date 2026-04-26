@@ -95,7 +95,3 @@ I then ran the provided check script:
 A successful run of the script confirmed that the containers were working properly and that the application was able to connect to the database.
 
 Finally, I verified the application by opening the VM’s IP address in a browser and confirming that the web page loaded successfully.
-
----
-# inet4031-testlab12
-INET 4031 Test Lab 12 - Linux lab work and Git version control.
